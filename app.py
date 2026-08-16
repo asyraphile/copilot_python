@@ -1,0 +1,19 @@
+import requests
+
+#microsoft document ref - https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/chat/copilotconversation-chat
+
+conversationId = "TzMBmLnRAwgD4JbZ15GvJ"
+url = f"https://graph.microsoft.com/beta/copilot/conversations/{conversationId}/chat"
+token = "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIiwia2lkIjoiYVUxN2MxdlhPeXBqSEcwdjN1c1pBUjdMdDFveFdhWkNDeWhpd1hYSlhONCIsInppcCI6IkRFRiJ9..A5_q6MZGH4vhzxDHNIJ7dQ.EiGXDu3gWt9R-Ab0Cq28L_geA_vZoQGrxOmIRqDLkU3B04_YGA9ns2c2rqD-ZXnexXWtxscHipOyl206CCk9my8xyEexqmLB34-Ag21FccpYL02Pp9Z0TrM7sAaUjixEAXqZ4p1ftBe3AKR4vwX8Vn121fPBvhmwKO2oUdmYo6YPhjBzVFAA8_k3xeWN-5tMP1_bvmZh69iaCuEeNStHLXyz-nQvfQ0JGcj0YnOwO-EG_obenkBShrwZhtLY0kxMhxVK4_hHDGY8etJR9OWShRjnm8eieaDQO2kLw-UG6hFrswcvC7EuR-xkd2wB8kCp7y2lrUPVpyYepWc8GHz6NV4JrsE2d6YMDw9SOCUoUrtEF6v5PPQ5YMHmAsgly7PVOOo9HUzg7KdFn69x7x-LHD9qzw8ujsMmZzbuA9lezc9XZ2hQKnXVsyOiRna0QQXWa4bbp7QxgXctDMKJ0OSDeN2FJs0dfn57wb42NmicIlpErHhnJbvbEyuMFnxb84SAmbnYymThv8g-Xxt9SZPnXxJKgSn7fekrs8t2qhXNFgPtsnEmPZeecw9u19EhaRVgd9R6twe4yx9oUgi--ep6FyveasRD2CUy-qC0338JuGChF_JjQa0PMurAFDGcSgPluMGBm3PdlZ7hEib70NDRgFnSMr39CH4PsMEKqCcqCQi8ZXNrrSUESDUp1MnjvDBjdVy8AkChC6ygrwrp35pTAVApkRIN5Z4WBT-rZsAaXsVHdiaWauuBcMKcW1a2BoEwcBHvz2CoT3RsY1tWFOzKMf4acNCxWgbNwSTQ2V81zAPyqfo4q_TpYIZX06DNa0CqdAyROSUgJ4n_Jm4wl-325sOTXE_q2drB2IuPswssHu4iVJStJkuJJMM42Shc7DArVKkd41YmGCoNyr9KAXKncw3MfefBeMW16ItSqP0783WOzhfMhQ3KtHkzxIA42pLNeKotoMlMj9JX9nOcDF-ux6fnjpujpBSchDgpn1Kdp0kh5WYP_XfByJkrm0_i4qmJqMV80wVwWTy6dTHweivNh9vBXoX9vPsaomNjeDvcsbBzsN8Ko6PnfvlpG5DJVyExDbUqKLNL6cZH9eZN-ommjpksp7ejSgY-ROg8WKBRJrjGuzErUOl1nsGacaf-OyFd3yfF0OJg1Yv6kb1m__6JRLb1-bW-hj7-esibc3Y46-Up9SYv8dkGzlmqSmgBmbpKDhYA1uLHfl-NTbPkU0WD-psskqqY6BBMBptzA_i18Uec8oxI4xkBDFGo-UqTaMyugW2BEsfsOIHZTHpqQI_pgHy9WHE9Bi-xpWjxFtAaCSSo4ZZuuXEDq72NPz59f-W1n3Xe-Gl5b1EwXc8MuRWM6BrvxvN1X__GBFhWgn_uwW79ZgxvN1f7eFkVew2x5L8I4-FSDT9qXveJUe1WD71pmXErSt0xaippoezrV13qaxzgz37XOx04swggyuB3S0JVoSOGrISPRIRE-cucfNNl_A.gefWKx4isX90yRIAu9gHSgyVsrSfQx0ijqVEPYclRz8"
+headers = {
+    "Authorization": f"Bearer {token}",
+    "Content-Type": "application/json"
+}
+payload = {
+    "messages": [
+        {"role": "user", "content": "Hello Copilot, help me with Python automation"}
+    ]
+}
+
+response = requests.post(url, headers=headers, json=payload)
+print(response.json())
